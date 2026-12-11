@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="Application locale de rédaction et d’impression d’ordonnances.">
+  <title>Ordo — Cabinet médical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="vault-screen" class="vault-screen">
+    <section class="vault-box">
+      <a class="brand vault-brand" href="#"><span class="brand-mark">o<span>+</span></span><span>ordo<span class="brand-period">.</span><small>ESPACE MÉDICAL</small></span></a>
+      <div class="eyebrow"><span class="eyebrow-line"></span> VOTRE ESPACE PRIVÉ</div>
+      <h1 id="vault-title">Créer votre coffre</h1>
+      <p id="vault-copy">Choisissez un mot de passe pour chiffrer vos données sur cet appareil.</p>
+      <form id="vault-form">
+        <label class="field"><span>Mot de passe <b>*</b></span><input id="vault-password" type="password" autocomplete="new-password" minlength="10" required placeholder="10 caractères minimum"></label>
+        <button class="print-button vault-submit" type="submit" id="vault-submit">Créer le coffre</button>
+      </form>
+      <p class="vault-error" id="vault-error" role="alert"></p>
+      <div class="vault-notice"><strong>À savoir</strong><br>Ce coffre est chiffré dans votre navigateur. Le mot de passe ne peut pas être récupéré. Faites des sauvegardes chiffrées régulières et gardez-les dans un endroit sûr.</div>
+    </section>
+  </div>
+  <div id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ordo, accueil"><span class="brand-mark">o<span>+</span></span><span>ordo<span class="brand-period">.</span><small>ESPACE MÉDICAL</small></span></a>
+      <nav class="main-nav" aria-label="Navigation principale"><button class="nav-button active" data-view="dashboard">Vue d’ensemble</button><button class="nav-button" data-view="editor">Ordonnance</button><button class="nav-button" data-view="patients">Patients <span id="patient-count" class="nav-count">0</span></button><button class="nav-button" data-view="settings">Cabinet</button></nav>
+      <div class="topbar-right"><span class="secure"><i></i> Coffre chiffré</span><button id="theme-toggle" class="quiet-button theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer de thème"><span aria-hidden="true">☾</span><span class="theme-label">Mode sombre</span></button><button id="lock-button" class="quiet-button" type="button">Verrouiller</button></div>
+    </header>
+    <main>
+      <section id="view-dashboard" class="app-view">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ACTIVITÉ DU CABINET</div><h1>Vue d’ensemble<span>.</span></h1><p>Un aperçu de votre activité enregistrée dans le coffre local.</p></div><button id="dashboard-new" class="print-button" type="button">＋ Nouvelle ordonnance</button></div>
+        <div class="dashboard-stats"><article class="stat-card"><span>Patients</span><strong id="stat-patients">0</strong><small id="stat-patients-recent">Aucun nouveau dossier récent</small></article><article class="stat-card"><span>Ordonnances</span><strong id="stat-prescriptions">0</strong><small>Total enregistré</small></article><article class="stat-card"><span>Consultations</span><strong id="stat-consultations">0</strong><small>Basé sur les ordonnances enregistrées</small></article></div>
+        <div class="dashboard-grid"><section class="section-card chart-card"><div class="card-head"><div class="icon-badge">↗</div><div><h2>Activité médicale</h2><p>Ordonnances enregistrées par mois · 6 derniers mois</p></div></div><div id="activity-chart" class="activity-chart" role="img" aria-label="Graphique de l’activité mensuelle"></div></section><section class="section-card"><div class="card-head"><div class="icon-badge">◷</div><div><h2>Activités récentes</h2><p>Dernières actions enregistrées</p></div></div><div id="recent-activity" class="activity-list"></div></section></div>
+      </section>
+      <section id="view-editor" class="app-view">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOTRE CABINET, EN UN GESTE</div><h1>Créer une ordonnance<span>.</span></h1><p>Rédigez, enregistrez et imprimez une prescription.</p></div><div class="step"><span class="step-dot">01</span><span>Nouvelle ordonnance</span></div></div>
+        <div class="workspace">
+          <section class="editor" aria-label="Formulaire ordonnance">
+            <div class="section-card patient-card">
+              <div class="card-head"><div class="icon-badge">♙</div><div><h2>Patient</h2><p>Sélectionnez un dossier existant ou renseignez un patient.</p></div></div>
+              <div class="patient-actions"><label class="field patient-select"><span>Rechercher un dossier</span><select id="patient-select"><option value="">Nouveau patient</option></select></label><button id="clear-form" class="secondary-button" type="button">Nouvelle ordonnance</button></div>
+              <div class="form-grid patient-grid">
+                <label class="field span-2"><span>Nom et prénom <b>*</b></span><input id="patient" placeholder="Ex. Camille Bernard" autocomplete="name" required></label>
+                <label class="field"><span>Date de naissance</span><input id="birth" type="date"></label>
+                <label class="field"><span>Téléphone <small>Facultatif</small></span><input id="patient-phone" type="tel" placeholder="06 12 34 56 78"></label>
+              </div>
+              <div class="patient-save-row"><label class="check-label"><input type="checkbox" id="save-patient" checked> Enregistrer ou mettre à jour le dossier patient</label><span class="field-hint">Les dossiers restent dans votre coffre local.</span></div>
+            </div>
+            <div class="section-card rx-card">
+              <div class="card-head"><div class="icon-badge rx-icon">✚</div><div><h2>Prescription</h2><p>Complétez chaque médicament selon votre décision clinique.</p></div></div>
+              <div id="medications" class="medications"></div>
+              <button id="add-med" class="add-med" type="button"><span>＋</span> Ajouter un médicament</button>
+              <label class="field note-field"><span>Recommandations complémentaires <small>Facultatif</small></span><textarea id="notes" rows="2" placeholder="Informations utiles pour le patient…"></textarea></label>
+            </div>
+            <div class="section-card history-card">
+              <div class="card-head"><div class="icon-badge">◷</div><div><h2>Ordonnances récentes</h2><p>Les ordonnances enregistrées et imprimées apparaissent ici.</p></div></div>
+              <div id="draft-list" class="draft-list"><div class="list-empty">Aucun brouillon enregistré.</div></div>
+            </div>
+            <div class="editor-actions"><span class="privacy"><span>♧</span> Données chiffrées sur cet appareil</span><div class="action-buttons"><button class="secondary-button" id="cancel-edit" type="button" hidden>Annuler</button><button class="secondary-button" id="save-draft" type="button">Enregistrer l’ordonnance</button><button class="print-button" id="print" type="button"><span>⎙</span> Imprimer</button><button class="secondary-button" id="download-pdf" type="button">Télécharger PDF</button></div></div>
+            <div id="validation" class="validation" role="status" hidden></div>
+          </section>
+          <aside class="preview-wrap"><div class="preview-label"><span>APERÇU DU DOCUMENT · A4</span><span class="live-dot">● En direct</span></div><article class="prescription" id="prescription"><div class="paper-head"><div><div class="paper-doctor" id="p-doctor">Dr. Nom Prénom</div><div class="paper-specialty" id="p-specialty"></div><div class="paper-contact" id="p-address"></div><div class="paper-contact" id="p-phone"></div><div class="paper-rpps" id="p-rpps"></div></div><div class="paper-symbol" id="paper-logo-wrap">o<span>+</span><img id="paper-logo" alt="Logo du cabinet" hidden></div></div><div class="paper-rule"></div><div class="paper-patient"><div class="paper-caption">ORDONNANCE</div><strong id="p-patient">Nom du patient</strong><div class="patient-detail" id="p-details"></div></div><div class="rx-content" id="p-meds"></div><div class="paper-notes" id="p-notes"></div><div class="paper-footer"><div>Fait le <strong id="p-date"></strong><div class="signature-line">Signature et cachet du médecin</div></div></div><div class="paper-bottom">Document médical confidentiel</div></article><div class="preview-hint"><span>↗</span> Utilisez « Enregistrer en PDF » dans la fenêtre d’impression.</div></aside>
+        </div>
+      </section>
+      <section id="view-patients" class="app-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DOSSIERS LOCAUX</div><h1>Patients<span>.</span></h1><p>Recherchez un dossier ou ouvrez ses ordonnances enregistrées.</p></div><button class="print-button" id="new-from-patients" type="button">＋ Nouvelle ordonnance</button></div>
+        <div class="section-card patient-editor-card"><div class="card-head"><div class="icon-badge">＋</div><div><h2 id="patient-form-title">Ajouter un patient</h2><p>Les doublons de nom sont rapprochés automatiquement.</p></div></div><form id="patient-form" class="patient-form"><input id="patient-record-id" type="hidden"><label class="field"><span>Nom et prénom <b>*</b></span><input id="record-name" required autocomplete="name" placeholder="Ex. Camille Bernard"></label><label class="field"><span>Date de naissance</span><input id="record-birth" type="date"></label><label class="field"><span>Téléphone</span><input id="record-phone" type="tel" placeholder="06 12 34 56 78"></label><div class="patient-form-actions"><button class="print-button" type="submit" id="patient-submit">Ajouter le patient</button><button class="secondary-button" type="button" id="cancel-patient-edit" hidden>Annuler</button></div></form></div>
+        <div class="section-card patient-directory"><div class="directory-toolbar"><label class="field"><span>Rechercher un patient</span><input id="patient-search" type="search" placeholder="Nom ou téléphone"></label><span id="directory-total" class="field-hint"></span></div><div id="patient-list" class="patient-list"></div></div>
+      </section>
+      <section id="view-settings" class="app-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRÉFÉRENCES</div><h1>Votre cabinet<span>.</span></h1><p>Ces informations seront reprises sur chaque ordonnance.</p></div></div>
+        <div class="settings-layout">
+          <div class="section-card"><div class="card-head"><div class="icon-badge">✎</div><div><h2>Coordonnées professionnelles</h2><p>Complétez les informations affichées sur le document.</p></div></div><div class="form-grid doctor-grid"><label class="field"><span>Nom du médecin</span><input id="doctor" placeholder="Dr. Nom Prénom"></label><label class="field"><span>Spécialité</span><input id="specialty" placeholder="Ex. Médecine générale"></label><label class="field"><span>N° RPPS</span><input id="rpps" inputmode="numeric" placeholder="11 chiffres"></label><label class="field"><span>Téléphone</span><input id="phone" type="tel" placeholder="01 23 45 67 89"></label><label class="field span-2"><span>Adresse du cabinet</span><input id="address" placeholder="Adresse, code postal, ville"></label><label class="field span-2"><span>Logo du cabinet <small>PNG ou JPEG, 500 Ko max.</small></span><input id="logo-input" type="file" accept="image/png,image/jpeg"></label></div><div class="logo-tools"><span id="logo-status" class="field-hint">Aucun logo chargé.</span><button id="remove-logo" class="link-button danger" type="button" hidden>Retirer le logo</button></div><p class="settings-saved" id="settings-saved">Enregistré dans le coffre.</p></div>
+          <div class="section-card"><div class="card-head"><div class="icon-badge">↕</div><div><h2>Sauvegarde et favoris</h2><p>Gardez une copie chiffrée du coffre et vos médicaments habituels.</p></div></div><div class="settings-actions"><button class="secondary-button" id="export-backup" type="button">Exporter la sauvegarde chiffrée</button><label class="secondary-button import-label">Importer une sauvegarde chiffrée<input id="import-backup" type="file" accept="application/json,.json" hidden></label></div><div class="favorite-box"><label class="field"><span>Ajouter un médicament favori</span><div class="inline-input"><input id="favorite-input" placeholder="Nom, dosage ou forme habituelle"><button id="add-favorite" class="secondary-button" type="button">Ajouter</button></div></label><div id="favorite-list" class="favorite-list"></div></div><div class="vault-notice small-notice"><strong>Confidentialité</strong><br>Les données sont chiffrées avec votre mot de passe avant leur stockage sur cet appareil. Ce prototype n’inclut ni serveur, ni gestion multi-utilisateur, ni certification de conformité. Utilisez les sauvegardes chiffrées et faites valider l’outil avant toute utilisation clinique réelle.</div></div>
+        </div>
+      </section>
+      <footer class="site-footer"><span>ordo<span class="brand-period">.</span> <span>Outil local de rédaction médicale</span></span><span>Chaque prescription doit être vérifiée, signée et validée par le médecin.</span></footer>
+    </main>
+    <template id="med-template"><div class="med-row"><div class="med-number"></div><div class="med-fields"><label class="field"><span>Médicament <b>*</b></span><input class="med-name" list="favorite-options" placeholder="Nom du médicament" required></label><div class="form-grid med-grid"><label class="field"><span>Forme</span><input class="med-form" placeholder="Comprimé, sirop…"></label><label class="field"><span>Dosage</span><input class="med-dose" placeholder="Ex. 500 mg"></label><label class="field"><span>Quantité</span><input class="med-quantity" placeholder="Ex. 20 unités"></label><label class="field med-wide"><span>Posologie <b>*</b></span><input class="med-posology" placeholder="Ex. 1 comprimé, 3 fois par jour" required></label><label class="field"><span>Durée</span><input class="med-duration" placeholder="Ex. 5 jours"></label><label class="field"><span>Renouvellement</span><select class="med-renewals"><option value="0">Aucun</option><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="other">Autre (préciser)</option></select></label><label class="field renew-other-field" hidden><span>Précision</span><input class="med-renewals-other" placeholder="Nombre ou mention"></label></div></div><button class="remove-med" type="button" aria-label="Supprimer ce médicament" title="Supprimer">×</button></div></template>
+    <datalist id="favorite-options"></datalist>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
